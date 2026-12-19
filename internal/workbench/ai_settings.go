@@ -133,6 +133,7 @@ const (
 	aiDialogAgentAllowAll
 	aiDialogProbe
 	aiDialogModelReasoning
+	aiDialogRouteRule
 )
 
 // aiModelFilter specifies the filtering condition for models of a provider.
@@ -749,6 +750,10 @@ func (state *State) aiDialogClick(id gfx.ID) {
 			if state.aiPut(agentModeSetting, AgentModeAllowAll) {
 				state.aiCloseDialog()
 			}
+		}
+	case aiDialogRouteRule:
+		if id == hitAISetFormClose || id == hitAISetFormCancel {
+			state.aiCloseDialog()
 		}
 	case aiDialogProbe:
 		switch id {

@@ -843,6 +843,7 @@ func (state *State) aiPanelClick(id gfx.ID) bool {
 			state.aiStartCLILogin(id, false)
 		}
 	case id == hitAIModelChip:
+		state.routePause()
 		panel.targetOpen = false
 		panel.autoMenu = false
 		panel.reasoningMenu = false
@@ -1065,6 +1066,9 @@ func (state *State) aiTrackPointer(event gfx.PointerEvent) (repaint bool) {
 		return false
 	}
 	panel := &state.ai.panel
+	if event.Kind == gfx.PointerDown && event.Target != hitAISend && (event.Target == hitAIInput || event.Target == hitAIModelChip || event.Target == hitRouteTarget || pointInRect(event.X, event.Y, panel.composer)) {
+		state.routePause()
+	}
 	navigationChanged := false
 	previousPointer := panel.pointer
 	switch event.Kind {

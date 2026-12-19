@@ -26,6 +26,7 @@ const (
 	settingsTabBackupSync
 	settingsTabBackupScope
 	settingsTabBackupFile
+	settingsTabAIRoutes
 )
 
 // hitSettingsTabSelect names the list of sub-pages a page too narrow for the
@@ -44,7 +45,7 @@ const settingsTabPad = float32(24)
 
 var (
 	settingsTerminalTabs = []settingsTab{settingsTabTerminalDisplay, settingsTabTerminalInput, settingsTabTerminalBehavior, settingsTabTerminalAssist}
-	settingsAITabs       = []settingsTab{settingsTabAIProviders, settingsTabAIBehavior, settingsTabAISafety}
+	settingsAITabs       = []settingsTab{settingsTabAIProviders, settingsTabAIBehavior, settingsTabAISafety, settingsTabAIRoutes}
 	settingsBackupTabs   = []settingsTab{settingsTabBackupSync, settingsTabBackupScope, settingsTabBackupFile}
 )
 
@@ -85,6 +86,8 @@ func settingsTabKey(tab settingsTab) string {
 		return "behavior"
 	case settingsTabTerminalAssist:
 		return "assist"
+	case settingsTabAIRoutes:
+		return "routing"
 	case settingsTabAIProviders:
 		return "providers"
 	case settingsTabAIBehavior:
@@ -126,6 +129,8 @@ func (state *State) settingsTabLabel(tab settingsTab) string {
 		return m.SettingsTabTerminalBehavior
 	case settingsTabTerminalAssist:
 		return m.SettingsTabTerminalAssist
+	case settingsTabAIRoutes:
+		return state.noteText("Routing", "AI 路由")
 	case settingsTabAIProviders:
 		return m.SettingsTabAIProviders
 	case settingsTabAIBehavior:

@@ -680,7 +680,7 @@ func (state *State) declareAIModelChip() ui.Box {
 	}
 	label := state.aiCurrentModelLabel()
 	accessible := fmt.Sprintf(state.messages.AIPanel.ModelChooseFmt, label)
-	return ui.Row().Height(aiSendSize-4).PadX(9).Gap(5).Shrink(1).MinWidth(56).Items(ui.Center).Background(fill).Radius((aiSendSize-4)/2).
+	box := ui.Row().Height(aiSendSize-4).PadX(9).Gap(5).Shrink(1).MinWidth(56).Items(ui.Center).Background(fill).Radius((aiSendSize-4)/2).
 		HitWith(hitAIModelChip, accessible, gfx.HitOptions{Role: gfx.RoleButton, Expanded: state.ai.panel.modelMenu}).Children(func() {
 		chipIcon, known := state.aiSelectedProviderIcon()
 		if !known {
@@ -693,6 +693,7 @@ func (state *State) declareAIModelChip() ui.Box {
 			state.declareAIModelMenu(aiChipMenuAnchor(hitAIModelChip, accessible))
 		}
 	})
+	return state.routeChip(box)
 }
 
 // declareAIAutoScopeChip declares the pill in the message box that names the
@@ -848,6 +849,9 @@ func (state *State) declareAIModelMenu(anchor ui.Box) {
 		providersWidth = max(providersWidth, textWidth(provider.name))
 	}
 	providersWidth = max(providersWidth, textWidth(m.ModelSettings))
+	if state.ai.routes.session.Kind != "" || state.ai.routes.canLock() {
+		providersWidth = max(providersWidth, 170)
+	}
 	providersWidth += 24 // the mark before each name
 	width := aiMenuWidth(providersWidth)
 	// The menus are dialogs' peers: they must paint over a drawer's content.
@@ -879,6 +883,7 @@ func (state *State) declareAIModelMenu(anchor ui.Box) {
 			panel.modelMenu = false
 			state.after(state.openAIModelSettings)
 		}
+		state.routeMenu(menu)
 	})
 }
 
@@ -977,4 +982,7 @@ func (state *State) aiChooseModel(providerIndex, n int) {
 	}
 	state.ai.modelProvider, state.ai.modelName = provider.id, model
 	state.ai.modelPinned = true
+	if state.ai.routes.session.Kind != "" || state.ai.routes.pending != nil || state.ai.routes.Policy.Fail != 0 || state.ai.routes.Policy.Schedule != 0 {
+		state.routeManual()
+	}
 }

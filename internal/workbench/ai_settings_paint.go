@@ -368,6 +368,8 @@ func (state *State) paintAISettings(page *settingsPage) {
 	state.paintAISettingsHead(page)
 	page.groups(func() {
 		switch state.settingsSubTab() {
+		case settingsTabAIRoutes:
+			state.paintRoutes(page)
 		case settingsTabAIBehavior:
 			state.paintAIBehaviour(page)
 			state.paintAIInstructions(page)
@@ -1157,6 +1159,8 @@ func (state *State) declareAIDialogs() {
 		state.declareAIConfirm(title, body, action)
 	case aiDialogImport:
 		state.declareAIImport()
+	case aiDialogRouteRule:
+		state.routeRuleDialog()
 	case aiDialogProbe:
 		state.declareAIProbe()
 	case aiDialogModelReasoning:
